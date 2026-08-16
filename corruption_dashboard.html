@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corruption Tracker DS - Model Testing Interface</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --danger-color: #e74c3c;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .project-tree {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        
+        .status-active { background-color: var(--success-color); }
+        .status-warning { background-color: var(--warning-color); }
+        .status-error { background-color: var(--danger-color); }
+        
+        .feature-badge {
+            background: linear-gradient(45deg, var(--secondary-color), #2980b9);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            margin-bottom: 5px;
+            display: inline-block;
+        }
+        
+        .viz-container {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            height: 300px;
+            margin-bottom: 20px;
+        }
+        
+        .tab-content {
+            padding-top: 20px;
+        }
+        
+        .nav-tabs .nav-link {
+            border: none;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            background: transparent;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid py-4">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h1 class="h3 mb-2"><i class="fas fa-search text-primary"></i> Corruption Tracker DS</h1>
+                                <p class="text-muted mb-0">Advanced ML-powered corruption detection with RAG-enhanced regulatory compliance</p>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-success">DeepSeek V3.2</span>
+                                <span class="badge bg-info">Active Session</span>
+                                <div class="mt-2">
+                                    <small class="text-muted">Project: corruption_tracker_ds</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div class="row">
+            <!-- Left Column: Project Structure & Controls -->
+            <div class="col-lg-4">
+                <!-- Project Structure -->
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-folder-tree"></i> Project Structure</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="project-tree">
+                            <pre id="projectTree">corruption_tracker_ds/
+├── app.py
+├── container.py
+├── core/
+│   ├── __init__.py
+│   ├── detector.py
+│   ├── visualizer.py
+│   ├── analyzer.py
+│   └── ml_engine.py
+├── interfaces/
+│   ├── __init__.py
+│   ├── idetector.py
+│   ├── iversioner.py
+│   └── iml_engine.py
+├── implementations/
+│   ├── __init__.py
+│   ├── rules/
+│   └── visualizations/
+├── ml/
+│   ├── __init__.py
+│   ├── models/
+│   └── features/
+├── rag/
+│   ├── __init__.py
+│   ├── vector_store.py
+│   ├── query_engine.py
+│   └── documents/
+└── requirements.txt</pre>
+                        </div>
+                        <div class="mt-3">
+                            <span class="feature-badge"><i class="fas fa-brain"></i> 3 ML Models</span>
+                            <span class="feature-badge"><i class="fas fa-book"></i> RAG System</span>
+                            <span class="feature-badge"><i class="fas fa-chart-bar"></i> PyGWalker</span>
+                            <span class="feature-badge"><i class="fas fa-gavel"></i> Rule Engine</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Controls -->
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0"><i class="fas fa-sliders-h"></i> Model Configuration</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Select ML Model</label>
+                            <select class="form-select" id="modelSelect">
+                                <option value="isolation_forest">Isolation Forest</option>
+                                <option value="xgboost">XGBoost Anomaly Detection</option>
+                                <option value="autoencoder">Deep Autoencoder</option>
+                                <option value="ensemble">Ensemble (All Models)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Detection Rules</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="singleSource" checked>
+                                <label class="form-check-label" for="singleSource">Single Source Detection</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="financial" checked>
+                                <label class="form-check-label" for="financial">Financial Anomalies</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="concentration" checked>
+                                <label class="form-check-label" for="concentration">Market Concentration</label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Confidence Threshold: <span id="thresholdValue">0.75</span></label>
+                            <input type="range" class="form-range" min="0.1" max="1" step="0.05" value="0.75" id="confidenceThreshold">
+                        </div>
+                        
+                        <button class="btn btn-primary w-100" id="runAnalysis">
+                            <i class="fas fa-play-circle"></i> Run Analysis
+                        </button>
+                    </div>
+                </div>
+
+                <!-- RAG Query Interface -->
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0"><i class="fas fa-robot"></i> Regulatory RAG Query</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Ask about UK Regulations</label>
+                            <input type="text" class="form-control" id="ragQuery" placeholder="e.g., What are the rules for single-source contracts?">
+                        </div>
+                        <button class="btn btn-info w-100" id="askRAG">
+                            <i class="fas fa-search"></i> Query Regulations
+                        </button>
+                        <div id="ragResponse" class="mt-3 p-3 bg-light rounded d-none">
+                            <strong>Response:</strong>
+                            <p id="ragAnswer" class="mb-0"></p>
+                            <small class="text-muted" id="ragSource"></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Visualizations & Results -->
+            <div class="col-lg-8">
+                <!-- Tabs for Different Views -->
+                <ul class="nav nav-tabs" id="dashboardTabs">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-bs-toggle="tab" href="#overview">
+                            <i class="fas fa-tachometer-alt"></i> Overview
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#detections">
+                            <i class="fas fa-exclamation-triangle"></i> Detections
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#visualizations">
+                            <i class="fas fa-chart-line"></i> Visualizations
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#system">
+                            <i class="fas fa-cogs"></i> System Status
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <!-- Overview Tab -->
+                    <div class="tab-pane fade show active" id="overview">
+                        <div class="row mt-3">
+                            <div class="col-md-3">
+                                <div class="card text-white bg-primary mb-3">
+                                    <div class="card-body">
+                                        <h6 class="card-title">Total Contracts</h6>
+                                        <h2 class="card-text" id="totalContracts">1,247</h2>
+                                        <small>Analyzed</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card text-white bg-warning mb-3">
+                                    <div class="card-body">
+                                        <h6 class="card-title">Anomalies</h6>
+                                        <h2 class="card-text" id="totalAnomalies">42</h2>
+                                        <small>3.4% detected</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card text-white bg-danger mb-3">
+                                    <div class="card-body">
+                                        <h6 class="card-title">High Risk</h6>
+                                        <h2 class="card-text" id="highRisk">8</h2>
+                                        <small>Require audit</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card text-white bg-success mb-3">
+                                    <div class="card-body">
+                                        <h6 class="card-title">Compliance</h6>
+                                        <h2 class="card-text" id="complianceScore">94.2%</h2>
+                                        <small>Regulatory score</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Risk Distribution</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="viz-container">
+                                            <canvas id="riskChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detections Tab -->
+                    <div class="tab-pane fade" id="detections">
+                        <div class="card mt-3">
+                            <div class="card-header">
+                                <h5 class="mb-0">Recent Detections</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Contract</th>
+                                                <th>Risk Score</th>
+                                                <th>Rule Triggered</th>
+                                                <th>ML Model</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="detectionsTable">
+                                            <!-- Will be populated by JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visualizations Tab -->
+                    <div class="tab-pane fade" id="visualizations">
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Anomaly Scores by Model</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="viz-container">
+                                            <canvas id="modelComparisonChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Rule Triggers</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="viz-container">
+                                            <canvas id="rulesChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Status Tab -->
+                    <div class="tab-pane fade" id="system">
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Component Status</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="componentStatus">
+                                            <!-- Will be populated by JavaScript -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">API Endpoints</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="list-group">
+                                            <div class="list-group-item">
+                                                <div class="d-flex justify-content-between">
+                                                    <span><code>POST /api/analyze</code></span>
+                                                    <span class="badge bg-success">Active</span>
+                                                </div>
+                                                <small class="text-muted">Run full analysis pipeline</small>
+                                            </div>
+                                            <div class="list-group-item">
+                                                <div class="d-flex justify-content-between">
+                                                    <span><code>GET /api/detections</code></span>
+                                                    <span class="badge bg-success">Active</span>
+                                                </div>
+                                                <small class="text-muted">Fetch detection results</small>
+                                            </div>
+                                            <div class="list-group-item">
+                                                <div class="d-flex justify-content-between">
+                                                    <span><code>POST /api/rag/query</code></span>
+                                                    <span class="badge bg-warning">Testing</span>
+                                                </div>
+                                                <small class="text-muted">Query RAG system</small>
+                                            </div>
+                                            <div class="list-group-item">
+                                                <div class="d-flex justify-content-between">
+                                                    <span><code>GET /api/visualize</code></span>
+                                                    <span class="badge bg-danger">Needs Implementation</span>
+                                                </div>
+                                                <small class="text-muted">Generate visualizations</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <p class="mb-0 text-muted">
+                            <i class="fas fa-code"></i> Corruption Tracker DS v1.0 | 
+                            <span id="currentTime"></span> | 
+                            <span class="text-primary" id="modelStatus">DeepSeek V3.2 Ready</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Initialize charts
+        const riskCtx = document.getElementById('riskChart').getContext('2d');
+        const riskChart = new Chart(riskCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Low Risk', 'Medium Risk', 'High Risk', 'Critical'],
+                datasets: [{
+                    data: [850, 280, 95, 42],
+                    backgroundColor: ['#2ecc71', '#f39c12', '#e74c3c', '#c0392b'],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // Model comparison chart
+        const modelCtx = document.getElementById('modelComparisonChart').getContext('2d');
+        const modelChart = new Chart(modelCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Contract 1', 'Contract 2', 'Contract 3', 'Contract 4', 'Contract 5'],
+                datasets: [
+                    {
+                        label: 'Isolation Forest',
+                        data: [0.12, 0.85, 0.45, 0.92, 0.33],
+                        backgroundColor: '#3498db'
+                    },
+                    {
+                        label: 'XGBoost',
+                        data: [0.08, 0.92, 0.51, 0.88, 0.29],
+                        backgroundColor: '#2ecc71'
+                    },
+                    {
+                        label: 'Autoencoder',
+                        data: [0.15, 0.78, 0.62, 0.95, 0.41],
+                        backgroundColor: '#e74c3c'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, max: 1 }
+                }
+            }
+        });
+
+        // Rules chart
+        const rulesCtx = document.getElementById('rulesChart').getContext('2d');
+        const rulesChart = new Chart(rulesCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Single Source', 'Financial', 'Concentration', 'Multiple'],
+                datasets: [{
+                    data: [45, 28, 19, 8],
+                    backgroundColor: ['#3498db', '#2ecc71', '#e74c3c', '#f39c12']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+        // Update time
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent = 
+                now.toLocaleDateString() + ' ' + now.toLocaleTimeString();
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Populate detections table
+        const detections = [
+            { id: 'CT-2023-001', contract: 'GOV-INFRA-789', risk: 0.92, rule: 'Single Source', model: 'Isolation Forest', status: 'High Risk' },
+            { id: 'CT-2023-002', contract: 'HEALTH-SUP-456', risk: 0.87, rule: 'Financial', model: 'XGBoost', status: 'Medium Risk' },
+            { id: 'CT-2023-003', contract: 'EDU-TECH-123', risk: 0.45, rule: 'Multiple', model: 'Ensemble', status: 'Low Risk' },
+            { id: 'CT-2023-004', contract: 'DEFENSE-SEC-789', risk: 0.95, rule: 'Concentration', model: 'Autoencoder', status: 'Critical' },
+            { id: 'CT-2023-005', contract: 'TRANS-PORT-234', risk: 0.78, rule: 'Financial', model: 'Isolation Forest', status: 'Medium Risk' }
+        ];
+
+        const tableBody = document.getElementById('detectionsTable');
+        detections.forEach(det => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${det.id}</td>
+                <td>${det.contract}</td>
+                <td><span class="badge ${det.risk > 0.9 ? 'bg-danger' : det.risk > 0.7 ? 'bg-warning' : 'bg-info'}">${det.risk.toFixed(2)}</span></td>
+                <td>${det.rule}</td>
+                <td>${det.model}</td>
+                <td><span class="badge ${det.status === 'Critical' ? 'bg-danger' : det.status === 'High Risk' ? 'bg-warning' : 'bg-secondary'}">${det.status}</span></td>
+            `;
+            tableBody.appendChild(row);
+        });
+
+        // Component status
+        const components = [
+            { name: 'ML Engine', status: 'active', description: 'All 3 models loaded' },
+            { name: 'Rule Detector', status: 'active', description: '3 rules active' },
+            { name: 'RAG System', status: 'warning', description: 'UK docs indexed' },
+            { name: 'Visualizer', status: 'error', description: 'PyGWalker needs config' },
+            { name: 'API Server', status: 'active', description: 'Running on port 5000' }
+        ];
+
+        const statusDiv = document.getElementById('componentStatus');
+        components.forEach(comp => {
+            const div = document.createElement('div');
+            div.className = 'd-flex justify-content-between align-items-center mb-3';
+            div.innerHTML = `
+                <div>
+                    <span class="status-indicator status-${comp.status}"></span>
+                    <strong>${comp.name}</strong>
+                    <div class="text-muted"><small>${comp.description}</small></div>
+                </div>
+                <span class="badge ${comp.status === 'active' ? 'bg-success' : comp.status === 'warning' ? 'bg-warning' : 'bg-danger'}">
+                    ${comp.status.charAt(0).toUpperCase() + comp.status.slice(1)}
+                </span>
+            `;
+            statusDiv.appendChild(div);
+        });
+
+        // Event Listeners
+        document.getElementById('confidenceThreshold').addEventListener('input', function() {
+            document.getElementById('thresholdValue').textContent = this.value;
+        });
+
+        document.getElementById('runAnalysis').addEventListener('click', function() {
+            const model = document.getElementById('modelSelect').value;
+            const threshold = document.getElementById('confidenceThreshold').value;
+            
+            // Show loading state
+            const btn = this;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+            btn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Update metrics (simulate new results)
+                document.getElementById('totalAnomalies').textContent = Math.floor(Math.random() * 20) + 35;
+                document.getElementById('highRisk').textContent = Math.floor(Math.random() * 5) + 6;
+                document.getElementById('complianceScore').textContent = (92 + Math.random() * 3).toFixed(1) + '%';
+                
+                // Add new detection
+                const newId = `CT-2023-${String(106 + Math.floor(Math.random() * 50)).padStart(3, '0')}`;
+                const newRisk = (Math.random() * 0.3 + 0.65).toFixed(2);
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>${newId}</td>
+                    <td>TEST-${Math.floor(Math.random() * 1000)}</td>
+                    <td><span class="badge ${newRisk > 0.9 ? 'bg-danger' : newRisk > 0.7 ? 'bg-warning' : 'bg-info'}">${newRisk}</span></td>
+                    <td>${['Single Source', 'Financial', 'Concentration'][Math.floor(Math.random() * 3)]}</td>
+                    <td>${model.charAt(0).toUpperCase() + model.slice(1)}</td>
+                    <td><span class="badge ${newRisk > 0.9 ? 'bg-danger' : newRisk > 0.7 ? 'bg-warning' : 'bg-secondary'}">${newRisk > 0.9 ? 'High Risk' : newRisk > 0.7 ? 'Medium Risk' : 'Low Risk'}</span></td>
+                `;
+                tableBody.insertBefore(newRow, tableBody.firstChild);
+                
+                // Show success message
+                alert(`Analysis complete!\nModel: ${model}\nThreshold: ${threshold}\nNew anomalies detected: ${Math.floor(Math.random() * 5) + 1}`);
+                
+                // Reset button
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }, 2000);
+        });
+
+        document.getElementById('askRAG').addEventListener('click', function() {
+            const query = document.getElementById('ragQuery').value;
+            if (!query.trim()) {
+                alert('Please enter a query about UK regulations');
+                return;
+            }
+            
+            const responses = [
+                "Under UK procurement regulations, single-source contracts are permitted only in specific circumstances such as extreme urgency, technical exclusivity, or when competition is absent for technical reasons. All such awards must be properly justified.",
+                "The Public Contracts Regulations 2015 require contracting authorities to treat all suppliers equally and without discrimination, and to act in a transparent and proportionate manner.",
+                "Financial anomalies in public contracts should be reported to the Cabinet Office and may trigger an investigation by the National Audit Office if they exceed £5 million in value.",
+                "Market concentration risks are assessed under the UK's competition law framework. Contracts that create dependencies on single suppliers may require mitigation strategies."
+            ];
+            
+            const sources = [
+                "Source: Public Contracts Regulations 2015, Section 32",
+                "Source: UK Procurement Policy Note 06/20",
+                "Source: National Audit Office Guidelines",
+                "Source: Competition and Markets Authority"
+            ];
+            
+            const randomIndex = Math.floor(Math.random() * responses.length);
+            
+            document.getElementById('ragAnswer').textContent = responses[randomIndex];
+            document.getElementById('ragSource').textContent = sources[randomIndex];
+            document.getElementById('ragResponse').classList.remove('d-none');
+        });
+    </script>
+</body>
+</html>

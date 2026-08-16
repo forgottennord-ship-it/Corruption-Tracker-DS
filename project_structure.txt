@@ -1,0 +1,56 @@
+corruption_tracker_ds/
+├── app.py
+├── container.py
+├── core/
+│   ├── __init__.py
+│   ├── detector.py
+│   ├── visualizer.py
+│   ├── analyzer.py
+│   └── ml_engine.py          # NEW: Machine Learning pipeline
+├── interfaces/
+│   ├── __init__.py
+│   ├── idetector.py
+│   ├── iversioner.py
+│   └── iml_engine.py         # NEW: ML engine interface
+├── implementations/
+│   ├── __init__.py
+│   ├── rules/
+│   │   ├── __init__.py
+│   │   ├── single_source.py
+│   │   ├── financial.py
+│   │   └── concentration.py
+│   └── visualizations/
+│       ├── __init__.py
+│       ├── maps.py
+│       ├── charts.py
+│       └── pygwalker_viz.py  # NEW: PyGWalker integration
+├── ml/
+│   ├── __init__.py
+│   ├── models/               # NEW: ML model implementations
+│   │   ├── isolation_forest.py
+│   │   ├── xgboost_anomaly.py
+│   │   └── autoencoder.py
+│   └── features/             # NEW: Feature engineering
+│       ├── engineering.py
+│       └── selection.py
+├── rag/                      # NEW: LlamaIndex RAG system
+│   ├── __init__.py
+│   ├── vector_store.py
+│   ├── query_engine.py
+│   └── documents/
+│       └── uk_regulations/   # UK procurement regulations
+├── langchain/
+│   ├── __init__.py
+│   ├── agents.py
+│   ├── prompts.py
+│   └── tools.py
+├── notebooks/
+│   ├── exploratory_analysis.ipynb
+│   ├── ml_model_training.ipynb  # NEW: ML training notebooks
+│   ├── pygwalker_demo.ipynb     # NEW: PyGWalker exploration
+│   └── rag_evaluation.ipynb     # NEW: RAG testing
+├── utils/
+│   ├── __init__.py
+│   ├── data_processor.py
+│   └── config.py              # NEW: Enhanced configuration
+└── requirements.txt
